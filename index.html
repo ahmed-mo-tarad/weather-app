@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen transition-all duration-500 light-gradient" id="app">
+    <div class="container mx-auto px-4 py-6 max-w-md">
+        <!-- Header with Theme Toggle -->
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Weather Today</h1>
+            <div onclick="toggleTheme()" class="theme-switch" id="themeSwitch">
+                <div class="switch-slider" id="switchSlider">
+                    <span id="themeIcon">☀️</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="mb-8">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    placeholder="Search for city..."
+                    class="search-input w-full p-4 pr-12 rounded-2xl bg-white/30 dark:bg-gray-800/30 glassmorphism border-0 text-gray-800 dark:text-white placeholder-gray-600 dark:placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 dark:focus:ring-purple-400"
+                    id="cityInput"
+                    onkeypress="handleSearch(event)"
+                >
+                <button onclick="searchWeather()" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-purple-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Weather Card -->
+        <div class="weather-card bg-white/20 dark:bg-gray-800/20 glassmorphism rounded-3xl p-8 mb-8 text-center shadow-lg dark:glow" onclick="refreshWeather()">
+            <div class="mb-4">
+                <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-2" id="cityName">--</h2>
+                <p class="text-sm text-gray-600 dark:text-gray-300" id="currentDate">--</p>
+            </div>
+            
+            <div class="weather-icon text-8xl mb-4 interactive-icon floating-animation" id="mainWeatherIcon" onclick="animateWeatherIcon()">☀️</div>
+            
+            <div class="mb-4">
+                <div class="text-5xl font-bold text-gray-800 dark:text-white mb-2 cursor-pointer interactive-icon" id="temperature" onclick="toggleTemperatureUnit()">--</div>
+                <p class="text-lg text-gray-600 dark:text-gray-300" id="weatherDescription">--</p>
+            </div>
+            
+            <div class="flex justify-around text-sm text-gray-600 dark:text-gray-300">
+                <div class="text-center weather-detail" onclick="showDetailInfo('humidity')">
+                    <p class="font-semibold">Humidity</p>
+                    <p id="humidity">--</p>
+                </div>
+                <div class="text-center weather-detail" onclick="showDetailInfo('wind')">
+                    <p class="font-semibold">Wind</p>
+                    <p id="windSpeed">--</p>
+                </div>
+                <div class="text-center weather-detail" onclick="showDetailInfo('pressure')">
+                    <p class="font-semibold">pressure</p>
+                    <p id="pressure">--</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="bg-white/15 dark:bg-gray-800/15 glassmorphism rounded-2xl p-6 shadow-lg dark:glow">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">5-Day Forecast</h3>
+            <div class="grid grid-cols-5 gap-2" id="forecastContainer">
+                <!-- Forecast cards will be generated here -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+   
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9844db47f529e189',t:'MTc1ODc0MzkwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
